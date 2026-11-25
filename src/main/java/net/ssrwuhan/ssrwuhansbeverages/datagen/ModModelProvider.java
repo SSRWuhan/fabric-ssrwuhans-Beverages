@@ -7,6 +7,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.ssrwuhan.ssrwuhansbeverages.Item.ModItems;
+import net.ssrwuhan.ssrwuhansbeverages.block.ModBlocks;
 
 public class ModModelProvider extends FabricModelProvider{
 
@@ -16,7 +17,7 @@ public class ModModelProvider extends FabricModelProvider{
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
-
+        blockModelGenerators.createNonTemplateModelBlock(ModBlocks.BLENDER_BLOCK);
     }
 
     @Override

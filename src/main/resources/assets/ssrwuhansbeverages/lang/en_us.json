@@ -1,3 +1,7 @@
 {
-  "item.ssrwuhansbeverages.mango_smoothie" : "Mango Smoothie"
+  "item.ssrwuhansbeverages.mango_smoothie" : "Mango Smoothie",
+
+  "block.ssrwuhansbeverages.blender" : "Blender",
+
+  "creativemodetab.ssrwuhansbeverages.beverages_items": "SSRWuhan's Beverages"
 }
