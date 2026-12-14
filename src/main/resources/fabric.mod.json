@@ -18,6 +18,9 @@
 		"main": [
 			"net.ssrwuhan.ssrwuhansbeverages.SSRWuhanSBeverages"
 		],
+        "client": [
+            "net.ssrwuhan.ssrwuhansbeverages.SSRWuhanSBeveragesClient"
+        ],
 		"fabric-datagen": [
 			"net.ssrwuhan.ssrwuhansbeverages.SSRWuhanSBeveragesDataGenerator"
 		]

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "ssrwuhansbeverages",
+  "key": {
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "III",
+    "GGG",
+    "IRI"
+  ],
+  "result": {
+    "id": "ssrwuhansbeverages:blender"
+  }
+}

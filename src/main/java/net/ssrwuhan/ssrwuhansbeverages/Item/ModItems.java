@@ -1,22 +1,22 @@
 package net.ssrwuhan.ssrwuhansbeverages.Item;
 
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.ssrwuhan.ssrwuhansbeverages.SSRWuhanSBeverages;
+import net.ssrwuhan.ssrwuhansbeverages.food.ModFoods;
 
 import java.util.function.Function;
 
 public class ModItems {
 
-    public static final Item MANGO_SMOOTHIE = registerItem("mango_smoothie", Item::new);
-//    public static final Item ANGO_SMOOTHIE = registerItem("Banana Smoothie", Item::new);
+    public static final Item MANGO_SMOOTHIE = registerItem("mango_smoothie", properties -> new Item(
+        properties.food(ModFoods.MANGO_SMOOTHIE, ModFoods.MANGO_SMOOTHIE_CONSUMABLE)
+    ));
+
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function){
         Identifier ItemIdentifier = Identifier.fromNamespaceAndPath(SSRWuhanSBeverages.MOD_ID, name);

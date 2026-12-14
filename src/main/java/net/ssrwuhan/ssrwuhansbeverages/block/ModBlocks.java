@@ -40,6 +40,6 @@ public class ModBlocks {
     }
     
     public static void registerModBlocks(){
-        SSRWuhanSBeverages.LOGGER.info("registering blocks for " + SSRWuhanSBeverages.MOD_ID);
+        SSRWuhanSBeverages.LOGGER.info("Registering blocks for " + SSRWuhanSBeverages.MOD_ID);
     }
 }

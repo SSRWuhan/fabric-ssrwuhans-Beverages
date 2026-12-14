@@ -6,6 +6,7 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.ssrwuhan.ssrwuhansbeverages.datagen.ModBlockLootTableProvider;
 import net.ssrwuhan.ssrwuhansbeverages.datagen.ModBlockTagsProvider;
 import net.ssrwuhan.ssrwuhansbeverages.datagen.ModModelProvider;
+import net.ssrwuhan.ssrwuhansbeverages.datagen.ModRecipeProvider;
 
 public class SSRWuhanSBeveragesDataGenerator implements DataGeneratorEntrypoint {
 	@Override
@@ -15,6 +16,7 @@ public class SSRWuhanSBeveragesDataGenerator implements DataGeneratorEntrypoint 
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModBlockTagsProvider::new);
 		pack.addProvider(ModBlockLootTableProvider::new);
+		pack.addProvider(ModRecipeProvider::new);
 	}
 }
 
