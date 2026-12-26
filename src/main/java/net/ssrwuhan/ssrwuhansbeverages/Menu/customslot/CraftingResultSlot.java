@@ -4,6 +4,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.ssrwuhan.ssrwuhansbeverages.SSRWuhanSBeverages;
 import net.ssrwuhan.ssrwuhansbeverages.Menu.BlenderBlockMenu;
 
 public class CraftingResultSlot extends Slot{
@@ -24,9 +25,11 @@ public class CraftingResultSlot extends Slot{
         return false;
     }
 
-    // @Override
-    // public void onTake(Player player, ItemStack carried) {
-    //     this.menu.onTake(player, carried);
-    // }
+    @Override
+    public void onTake(Player player, ItemStack carried) {
+        this.menu.onTake(player, carried);
+        SSRWuhanSBeverages.LOGGER.info("ok ................................... from SLot.............");
+
+    }
 
 }

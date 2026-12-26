@@ -13,7 +13,38 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 public class ModFoods {
 
     public static final FoodProperties MANGO_SMOOTHIE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build();
+    public static final FoodProperties APPLE_SMOOTHIE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build();
+    public static final FoodProperties APPLE_JUICE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build();
+    public static final FoodProperties WATERMELON_JUICE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build();
+    public static final FoodProperties WATERMELON_SMOOTHIE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build();
+    public static final FoodProperties PUMPKIN_SMOOTHIE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build();
+    public static final FoodProperties CHOCOLATE_MILK = new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build();
+    public static final FoodProperties COFFEE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build();
+
+
 
     public static final Consumable MANGO_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
         .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+
+    public static final Consumable APPLE_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.4f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+
+    public static final Consumable APPLE_JUICE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+
+    public static final Consumable WATERMELON_JUICE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.4f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+
+    public static final Consumable WATERMELON_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+
+    public static final Consumable PUMPKIN_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+
+    public static final Consumable CHOCOLATE_MILK_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+
+    public static final Consumable COFFEE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 50000), 1.0f)).sound(SoundEvents.HONEY_DRINK).build();
+
 }

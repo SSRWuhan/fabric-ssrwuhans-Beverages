@@ -17,6 +17,33 @@ public class ModItems {
         properties.food(ModFoods.MANGO_SMOOTHIE, ModFoods.MANGO_SMOOTHIE_CONSUMABLE)
     ));
 
+    public static final Item APPLE_SMOOTHIE = registerItem("apple_smoothie", properties -> new Item(
+        properties.food(ModFoods.APPLE_SMOOTHIE, ModFoods.APPLE_SMOOTHIE_CONSUMABLE)
+    ));
+
+    public static final Item APPLE_JUICE = registerItem("apple_juice", properties -> new Item(
+        properties.food(ModFoods.APPLE_JUICE, ModFoods.APPLE_JUICE_CONSUMABLE)
+    ));
+
+    public static final Item WATERMELON_JUICE = registerItem("watermelon_juice", properties -> new Item(
+        properties.food(ModFoods.WATERMELON_JUICE, ModFoods.WATERMELON_JUICE_CONSUMABLE)
+    ));
+
+    public static final Item WATERMELON_SMOOTHIE = registerItem("watermelon_smoothie", properties -> new Item(
+        properties.food(ModFoods.WATERMELON_SMOOTHIE, ModFoods.WATERMELON_SMOOTHIE_CONSUMABLE)
+    ));
+
+    public static final Item PUMPKIN_SMOOTHIE = registerItem("pumpkin_smoothie", properties -> new Item(
+        properties.food(ModFoods.PUMPKIN_SMOOTHIE, ModFoods.PUMPKIN_SMOOTHIE_CONSUMABLE)
+    ));
+
+    public static final Item CHOCOLATE_MILK = registerItem("chocolate_milk", properties -> new Item(
+        properties.food(ModFoods.CHOCOLATE_MILK, ModFoods.CHOCOLATE_MILK_CONSUMABLE)
+    ));
+
+    public static final Item COFFEE = registerItem("coffee", properties -> new Item(
+        properties.food(ModFoods.COFFEE, ModFoods.COFFEE_CONSUMABLE)
+    ));
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function){
         Identifier ItemIdentifier = Identifier.fromNamespaceAndPath(SSRWuhanSBeverages.MOD_ID, name);

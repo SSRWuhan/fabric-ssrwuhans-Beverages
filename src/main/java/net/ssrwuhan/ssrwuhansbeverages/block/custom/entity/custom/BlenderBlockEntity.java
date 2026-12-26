@@ -137,7 +137,8 @@ public class BlenderBlockEntity extends BlockEntity implements Container, MenuPr
 
     @Override
     public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-        return new BlenderBlockMenu(containerId, inventory, this);
+        // return new BlenderBlockMenu(containerId, inventory, this);
+        return new BlenderBlockMenu(containerId, inventory);
     }
 
     @Override

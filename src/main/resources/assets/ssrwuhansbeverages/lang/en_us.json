@@ -1,5 +1,12 @@
 {
   "item.ssrwuhansbeverages.mango_smoothie" : "Mango Smoothie",
+  "item.ssrwuhansbeverages.apple_smoothie" : "Apple Smoothie",
+  "item.ssrwuhansbeverages.apple_juice" : "Apple Juice",
+  "item.ssrwuhansbeverages.watermelon_juice" : "Watermelon Juice",
+  "item.ssrwuhansbeverages.watermelon_smoothie" : "Watermelon Smoothie",
+  "item.ssrwuhansbeverages.pumpkin_smoothie" : "Pumpkin Smoothie",
+  "item.ssrwuhansbeverages.chocolate_milk" : "Chocolate Milk",
+  "item.ssrwuhansbeverages.coffee" : "Coffee",
 
   "block.ssrwuhansbeverages.blender" : "Blender",
 
