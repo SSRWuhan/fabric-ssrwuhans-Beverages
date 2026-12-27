@@ -8,10 +8,11 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.ssrwuhan.ssrwuhansbeverages.SSRWuhanSBeverages;
 import net.ssrwuhan.ssrwuhansbeverages.Menu.BlenderBlockMenu;
 
 public class BlenderBlockScreen extends AbstractContainerScreen<BlenderBlockMenu>{
-    private static final Identifier CONTAINER_TEXTURE = Identifier.withDefaultNamespace("textures/gui/container/dispenser.png");
+    private static final Identifier CONTAINER_TEXTURE = Identifier.fromNamespaceAndPath(SSRWuhanSBeverages.MOD_ID, "textures/gui/container/blender_gui.png");
 
     public BlenderBlockScreen(BlenderBlockMenu menu, Inventory inventory, Component component) {
         super(menu, inventory, component);
@@ -30,8 +31,8 @@ public class BlenderBlockScreen extends AbstractContainerScreen<BlenderBlockMenu
             0.0F, 
             this.imageWidth, 
             this.imageHeight, 
-            BACKGROUND_TEXTURE_WIDTH, 
-            BACKGROUND_TEXTURE_HEIGHT
+            176, 
+            166
         );
     }
     

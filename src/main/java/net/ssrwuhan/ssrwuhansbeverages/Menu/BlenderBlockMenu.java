@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import org.jspecify.annotations.Nullable;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -18,11 +19,16 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.ssrwuhan.ssrwuhansbeverages.SSRWuhanSBeverages;
 import net.ssrwuhan.ssrwuhansbeverages.Menu.customslot.BlenderRecipeInput;
 import net.ssrwuhan.ssrwuhansbeverages.Menu.customslot.CraftingResultSlot;
 import net.ssrwuhan.ssrwuhansbeverages.block.ModBlocks;
+import net.ssrwuhan.ssrwuhansbeverages.block.custom.entity.custom.BlenderBlockEntity;
 import net.ssrwuhan.ssrwuhansbeverages.recipe.BlenderRecipe;
 import net.ssrwuhan.ssrwuhansbeverages.recipe.ModRecipes;
 
@@ -37,39 +43,40 @@ public class BlenderBlockMenu extends AbstractContainerMenu{
     private static final int INVENTORY_START = CONTAINER_END;
     private static final int INVENTORY_END = INVENTORY_START + Inventory.INVENTORY_SIZE;
 
-    private static final int CONTAINER_START_X = 62;
-    private static final int CONTAINER_START_Y = 17;
-    private static final int INVENTORY_START_X = 8;
-    private static final int INVENTORY_START_Y = 84;
+    private static final int CONTAINER_START_X = 25;
+    private static final int CONTAINER_START_Y = 23;
+    private static final int INVENTORY_START_X = 6;
+    private static final int INVENTORY_START_Y = 85;
 
-    private final Container input = new SimpleContainer(SLOTS_COUNT){
-        @Override
-        public void setChanged() {
-            super.setChanged();
-            BlenderBlockMenu.this.slotsChanged(this);;
-        }
-    };
+    private final Container input;
 
-    private final ResultContainer result = new ResultContainer();
+    // private final ResultContainer result = new ResultContainer();
 
     private final ContainerLevelAccess access;
     private final Player player;
+    private final BlenderBlockEntity blockEntity;
 
-    public BlenderBlockMenu(final int containerId, final Inventory inventory) {
-        this(containerId, inventory, ContainerLevelAccess.NULL);
+    public BlenderBlockMenu(final int containerId, final Inventory inventory, BlockPos pos) {
+        this(containerId, inventory, inventory.player.level().getBlockEntity(pos), ContainerLevelAccess.NULL);
     }
 
-    public BlenderBlockMenu(final int containerId, final Inventory inventory, ContainerLevelAccess access) {
+    public BlenderBlockMenu(final int containerId, final Inventory inventory, BlockEntity entity, ContainerLevelAccess access) {
         
         super(ModMenuTypes.BLENDER_BLOCK_MENU, containerId);
+
+        blockEntity = (BlenderBlockEntity) entity;
+        this.input = blockEntity;
+
         checkContainerSize(input, SLOTS_COUNT);
+        SSRWuhanSBeverages.LOGGER.info("ok ................................... from Menu's constructor.............");
         this.access = access;
         this.player = inventory.player;
-
+        
         input.startOpen(inventory.player);
         this.add2x2GridSlots();
-        addSlot(new CraftingResultSlot(this, this.result, 0, 134, 47));
+        addSlot(new CraftingResultSlot(this, this.result, 0, 128, 31));
         this.addStandardInventorySlots(inventory, INVENTORY_START_X, INVENTORY_START_Y);
+        // tick(null, BlockPos.ZERO, null);
 
     }
 
@@ -114,7 +121,7 @@ public class BlenderBlockMenu extends AbstractContainerMenu{
         }else{
             slot.setChanged();
         }
-
+        slot.onTake(player, stack);
         return clicked;
     }
 
@@ -140,7 +147,7 @@ public class BlenderBlockMenu extends AbstractContainerMenu{
     @Override
     public void slotsChanged(Container container) {
         super.slotsChanged(container);
-
+        SSRWuhanSBeverages.LOGGER.info("ok ................................... from Menu's SlotChanged'.............");
         this.access.execute((level, blockPos) -> {
             if( level instanceof ServerLevel serverLevel && container == this.input ){
                 BlenderRecipeInput recipeInput = new BlenderRecipeInput(this.input.getItem(0), this.input.getItem(1), this.input.getItem(2), this.input.getItem(3));
@@ -164,8 +171,8 @@ public class BlenderBlockMenu extends AbstractContainerMenu{
                     }
 
                 this.result.setItem(0, result);
-                this.setRemoteSlot(4, result);
-                ((ServerPlayer) this.player).connection.send(new ClientboundContainerSetSlotPacket(this.containerId, this.incrementStateId(), 4, result));
+                // this.setRemoteSlot(4, result);
+                // ((ServerPlayer) this.player).connection.send(new ClientboundContainerSetSlotPacket(this.containerId, this.incrementStateId(), 4, result));
             }
         });
     }
@@ -173,6 +180,10 @@ public class BlenderBlockMenu extends AbstractContainerMenu{
     @Override
     public boolean canTakeItemForPickAll(ItemStack carried, Slot target) {
         return target.container != this.result && super.canTakeItemForPickAll(carried, target);
+    }
+    
+    public void tick(Level level, BlockPos pos, BlockState state) {
+        this.result.setItem(0, new ItemStack(Items.ANDESITE));
     }
     
 }

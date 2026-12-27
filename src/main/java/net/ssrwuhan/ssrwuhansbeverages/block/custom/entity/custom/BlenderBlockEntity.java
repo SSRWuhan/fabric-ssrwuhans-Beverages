@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
@@ -18,13 +17,15 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.ticks.ContainerSingleItem;
+import net.ssrwuhan.ssrwuhansbeverages.SSRWuhanSBeverages;
 import net.ssrwuhan.ssrwuhansbeverages.Menu.BlenderBlockMenu;
 import net.ssrwuhan.ssrwuhansbeverages.block.custom.entity.ModBlockEntities;
 
@@ -32,7 +33,7 @@ public class BlenderBlockEntity extends BlockEntity implements Container, MenuPr
     
     // Minecraft Block Entities are weird
 
-    public static final int CONTAINER_SIZE = 2 * 2; 
+    public static final int CONTAINER_SIZE = ( 2 * 2 ) + 1; // 2x2 grid + 1 result slot
     public NonNullList<ItemStack> inventory = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
 
     public BlenderBlockEntity(BlockPos worldPosition, BlockState blockState) {
@@ -138,12 +139,17 @@ public class BlenderBlockEntity extends BlockEntity implements Container, MenuPr
     @Override
     public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
         // return new BlenderBlockMenu(containerId, inventory, this);
-        return new BlenderBlockMenu(containerId, inventory);
+        return new BlenderBlockMenu(containerId, inventory, this, ContainerLevelAccess.create(level, worldPosition));
     }
 
     @Override
     public Component getDisplayName() {
         return Component.translatable("block.ssrwuhansbeverages.blender");
+    }
+
+    public void tick(Level level, BlockPos pos, BlockState state) {
+        SSRWuhanSBeverages.LOGGER.info("ok BE's tick.............");
+        this.inventory.set(4, new ItemStack(Items.ANDESITE));
     }
 
 }

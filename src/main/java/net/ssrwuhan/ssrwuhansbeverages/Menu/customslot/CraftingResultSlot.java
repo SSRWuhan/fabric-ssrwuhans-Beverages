@@ -15,10 +15,10 @@ public class CraftingResultSlot extends Slot{
         this.menu = menu;
     }
 
-    @Override
-    public boolean isFake() {
-        return true;
-    }
+    // @Override
+    // public boolean isFake() {
+    //     return true;
+    // }
 
     @Override
     public boolean mayPlace(ItemStack itemStack) {
@@ -27,6 +27,7 @@ public class CraftingResultSlot extends Slot{
 
     @Override
     public void onTake(Player player, ItemStack carried) {
+        super.onTake(player, carried);
         this.menu.onTake(player, carried);
         SSRWuhanSBeverages.LOGGER.info("ok ................................... from SLot.............");
 
