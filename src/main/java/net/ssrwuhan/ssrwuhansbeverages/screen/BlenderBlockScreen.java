@@ -1,6 +1,5 @@
 package net.ssrwuhan.ssrwuhansbeverages.screen;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

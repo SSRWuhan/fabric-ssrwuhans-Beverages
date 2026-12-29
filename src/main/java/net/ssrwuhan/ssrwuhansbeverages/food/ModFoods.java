@@ -9,6 +9,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect;
 
 public class ModFoods {
 
@@ -24,27 +25,41 @@ public class ModFoods {
 
 
     public static final Consumable MANGO_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 500), 0.25f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, 500), 0.25f))
         .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
 
     public static final Consumable APPLE_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.4f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, 500), 0.25f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 500), 0.25f))
         .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
 
     public static final Consumable APPLE_JUICE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
-        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 500), 0.25f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, 500), 0.25f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
 
     public static final Consumable WATERMELON_JUICE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.4f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 500), 0.25f))
         .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
 
     public static final Consumable WATERMELON_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 500), 0.25f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 500), 0.25f))
         .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
 
     public static final Consumable PUMPKIN_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
-        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.RESISTANCE, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
 
     public static final Consumable CHOCOLATE_MILK_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
+        .onConsume(ClearAllStatusEffectsConsumeEffect.INSTANCE)
         .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
 
     public static final Consumable COFFEE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
-        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 50000), 1.0f)).sound(SoundEvents.HONEY_DRINK).build();
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1000), 0.5f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 1000), 0.75f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 1000), 0.5f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 9000), 1.0f)).sound(SoundEvents.HONEY_DRINK).build();
 
 }

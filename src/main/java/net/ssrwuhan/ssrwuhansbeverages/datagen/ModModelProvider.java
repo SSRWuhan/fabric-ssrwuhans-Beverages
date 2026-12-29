@@ -1,11 +1,11 @@
 package net.ssrwuhan.ssrwuhansbeverages.datagen;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
-import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TexturedModel;
 import net.ssrwuhan.ssrwuhansbeverages.Item.ModItems;
 import net.ssrwuhan.ssrwuhansbeverages.block.ModBlocks;
 
