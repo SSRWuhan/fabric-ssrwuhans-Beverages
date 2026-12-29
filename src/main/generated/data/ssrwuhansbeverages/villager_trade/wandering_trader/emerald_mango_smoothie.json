@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "ssrwuhansbeverages:mango_smoothie"
+  },
+  "max_uses": 20.0,
+  "reputation_discount": 0.5,
+  "wants": {
+    "count": 4.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 8.0
+}

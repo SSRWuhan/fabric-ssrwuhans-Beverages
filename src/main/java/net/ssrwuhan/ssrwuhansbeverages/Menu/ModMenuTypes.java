@@ -16,15 +16,6 @@ public class ModMenuTypes {
             new ExtendedMenuType<>(BlenderBlockMenu::new, BlockPos.STREAM_CODEC)
         );
 
-    // private static <T extends AbstractContainerMenu> MenuType<T> register(String name, MenuType.MenuSupplier<T> constructor) {
-        
-    //     return Registry.register(
-    //         BuiltInRegistries.MENU, 
-    //         Identifier.fromNamespaceAndPath(SSRWuhanSBeverages.MOD_ID, name), 
-    //         new MenuType<>(constructor, FeatureFlagSet.of())
-    //     );
-    // }
-
     public static void registerModMenuTypes(){
         SSRWuhanSBeverages.LOGGER.info("Registering Mod Menu Types for " + SSRWuhanSBeverages.MOD_ID);
     }

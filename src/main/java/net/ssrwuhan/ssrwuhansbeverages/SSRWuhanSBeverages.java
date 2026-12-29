@@ -28,7 +28,6 @@ public class SSRWuhanSBeverages implements ModInitializer {
 		ModBlockEntities.registerModBlockEntities();
 		ModMenuTypes.registerModMenuTypes();
 		ModRecipes.registerModRecipies();
-		LOGGER.info("How are you?");
 	}
 
 	public static Identifier id(String path) {

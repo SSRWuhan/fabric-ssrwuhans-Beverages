@@ -128,39 +128,6 @@ public class BlenderBlockMenu extends AbstractContainerMenu{
         }
     }
 
-    // @Override
-    // public void slotsChanged(Container container) {
-    //     super.slotsChanged(container);
-    //     this.access.execute((level, blockPos) -> {
-    //         if( level instanceof ServerLevel serverLevel && container == this.input ){
-    //             BlenderRecipeInput recipeInput = new BlenderRecipeInput(this.input.getItem(0), this.input.getItem(1), this.input.getItem(2), this.input.getItem(3));
-    //             Optional<RecipeHolder<BlenderRecipe>> prob_recipe = serverLevel.recipeAccess().getRecipeFor(ModRecipes.BLENDER_BLOCK_RECIPE_TYPE, recipeInput, serverLevel);
-    //             ItemStack result = ItemStack.EMPTY;
-
-    //             if (prob_recipe.isPresent()) {
-    //                 RecipeHolder<BlenderRecipe> recipeholder = prob_recipe.get();
-    //                 BlenderRecipe recipe = recipeholder.value();
-
-    //                 if (this.result.setRecipeUsed((ServerPlayer) this.player, recipeholder)) {
-    //                     ItemStack recipeResult = recipe.assemble(recipeInput);
-
-    //                     if (recipeResult.isItemEnabled(level.enabledFeatures())) {
-    //                         result = recipeResult;
-    //                     }
-    //                 }
-    //             }
-    //             else{
-    //                 this.result.setRecipeUsed((ServerPlayer) this.player, null);
-    //                 }
-
-    //             this.result.setItem(0, result);
-    //             this.input.setItem(4, result);
-    //             // this.setRemoteSlot(4, result);
-    //             // ((ServerPlayer) this.player).connection.send(new ClientboundContainerSetSlotPacket(this.containerId, this.incrementStateId(), 4, result));
-    //         }
-    //     });
-    // }
-
     @Override
     public boolean canTakeItemForPickAll(ItemStack carried, Slot target) {
         return target.container != this.result && super.canTakeItemForPickAll(carried, target);

@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "ssrwuhansbeverages:coffee"
+  },
+  "max_uses": 30.0,
+  "reputation_discount": 0.5,
+  "wants": {
+    "count": 8.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 9.0
+}

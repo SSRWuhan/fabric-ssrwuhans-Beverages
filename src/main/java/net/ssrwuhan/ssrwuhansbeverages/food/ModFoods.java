@@ -1,8 +1,6 @@
 package net.ssrwuhan.ssrwuhansbeverages.food;
 
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -25,9 +23,9 @@ public class ModFoods {
 
 
     public static final Consumable MANGO_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.5f)
-        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 500), 0.25f))
-        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, 500), 0.25f))
-        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 500), 0.25f)).sound(SoundEvents.HONEY_DRINK).build();
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 700), 0.4f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, 600), 0.5f))
+        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1000), 0.75f)).sound(SoundEvents.HONEY_DRINK).build();
 
     public static final Consumable APPLE_SMOOTHIE_CONSUMABLE = Consumables.defaultDrink().consumeSeconds(1.4f)
         .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, 500), 0.25f))

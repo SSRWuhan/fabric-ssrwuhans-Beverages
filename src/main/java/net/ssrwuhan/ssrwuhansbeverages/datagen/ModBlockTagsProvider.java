@@ -15,7 +15,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(Provider registries) {
-        // valueLookupBuilder(BlockTags)
+
     }
 
 }

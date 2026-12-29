@@ -53,8 +53,5 @@ public class ModItems {
 
     public static void registerModItems(){
         SSRWuhanSBeverages.LOGGER.info("Registering Mod Items for " + SSRWuhanSBeverages.MOD_ID);
-//        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
-//            output.accept(MANGO_SMOOTHIE);
-//                });
     };
 }
